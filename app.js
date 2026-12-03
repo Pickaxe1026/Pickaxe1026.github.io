@@ -128,3 +128,4 @@ document.addEventListener('keydown', (event) => {
 });
 
 updateResults();
+document.querySelector('#resource-load-status').hidden = true;

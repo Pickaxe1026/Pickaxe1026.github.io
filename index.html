@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="light">
   <title>音游资源导航 · Pickaxe</title>
   <link rel="stylesheet" href="./style.css">
-  <script src="./resources.js" defer></script>
-  <script src="./app.js" defer></script>
+  <script src="./resources.js?v=2" defer></script>
+  <script src="./app.js?v=2" defer></script>
 </head>
 <body>
   <main>
@@ -23,13 +23,13 @@
     <section class="directory" aria-labelledby="results-title">
       <div class="filters" role="group" aria-label="资源筛选" id="filters"></div>
       <h2 id="results-title">全部资源</h2>
+      <p id="resource-load-status" role="status">如果资源列表迟迟没有出现，请刷新页面并确认浏览器已启用 JavaScript。</p>
       <small id="result-count" role="status"></small>
       <div id="resource-list"></div>
       <div class="empty" id="empty" hidden>
         <p id="empty-message"></p>
         <button type="button" id="reset">查看全部资源</button>
       </div>
-      <noscript>请启用 JavaScript 以查看资源列表。</noscript>
     </section>
   </main>
 
