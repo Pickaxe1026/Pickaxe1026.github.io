@@ -1,64 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <title>芦苇荡</title>
-  <style>
-    body {
-      max-width: 48em;
-      margin: 2em auto;
-      padding: 0 1em;
-      font-family: "Georgia", "Times New Roman", "SimSun", serif;
-      background-color: #ffffff;
-      color: #000000;
-      line-height: 1.6;
-    }
-    a {
-      color: #0000cc;
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-    h1, h2, h3 {
-      font-weight: normal;
-      border-bottom: 1px solid #cccccc;
-      padding-bottom: 0.2em;
-      margin-top: 2em;
-    }
-    h1 {
-      margin-top: 0;
-    }
-    ul {
-      padding-left: 1.2em;
-    }
-    code, pre {
-      font-family: "Consolas", "Courier New", monospace;
-      font-size: 0.95em;
-    }
-    pre {
-      background: #f7f7f7;
-      padding: 0.6em;
-      overflow-x: auto;
-    }
-    small {
-      color: #555555;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pickaxe 的音游资源导航，收录谱面、安装指南、查谱工具、音游百科和街机出勤信息。">
+  <meta name="color-scheme" content="light">
+  <title>音游资源导航 · Pickaxe</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
 </head>
 <body>
+  <main>
+    <h1>音游资源导航</h1>
+    <p>找谱面、查难度、看安装指南，也可以查机台和校区出勤信息。</p>
+    <div class="search">
+      <label for="search">搜索</label>
+      <input id="search" type="search" placeholder="试试 Malody、BMS 或舞萌" autocomplete="off" aria-keyshortcuts="/">
+      <kbd id="shortcut" aria-hidden="true">/</kbd>
+    </div>
 
-<h1>芦苇荡</h1>
-<p><small>Last updated: 2025-03-28</small></p>
+    <section class="directory" aria-labelledby="results-title">
+      <div class="filters" role="group" aria-label="资源筛选" id="filters"></div>
+      <h2 id="results-title">全部资源</h2>
+      <small id="result-count" role="status"></small>
+      <div id="resource-list"></div>
+      <div class="empty" id="empty" hidden>
+        <p id="empty-message"></p>
+        <button type="button" id="reset">查看全部资源</button>
+      </div>
+      <noscript>请启用 JavaScript 以查看资源列表。</noscript>
+    </section>
+  </main>
 
-<p>
-L'homme est une réede pensante.
-</p>
+  <footer>
+    <small>Pickaxe · <a href="https://github.com/Pickaxe1026/Pickaxe1026.github.io" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Pickaxe1026/Pickaxe1026.github.io/issues" target="_blank" rel="noopener noreferrer">推荐资源</a></small>
+  </footer>
 
-<h2>托特</h2>
-<ul>
-  <li><a href="notes/random-thoughts.html">一些不成文的想法</a></li>
-</ul>
-
+  <template id="resource-template">
+    <li class="resource">
+      <a target="_blank" rel="noopener noreferrer"></a>
+      <button type="button" class="favorite" aria-pressed="false"><span aria-hidden="true">☆</span></button>
+      <span class="description"></span>
+    </li>
+  </template>
 </body>
 </html>
