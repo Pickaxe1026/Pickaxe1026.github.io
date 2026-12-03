@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f1">
+  <title>乌鲁木齐饭点 · 餐馆地图</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/leaflet.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">饭</span> 乌鲁木齐饭点</div>
+    <button class="button button-outline" id="add-top" type="button"><span aria-hidden="true">＋</span> 添加餐馆</button>
+  </header>
+  <main>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">返回音游资源导航</a>
+    </nav>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">餐馆地图</h1>
+      <p>收藏乌鲁木齐想吃的店，下一顿就从这里挑。</p>
+    </section>
+    <div class="workspace">
+      <section class="map-panel" aria-label="乌鲁木齐地图">
+        <div id="map" aria-label="乌鲁木齐餐馆地图"></div>
+        <div class="map-tools">
+          <button id="reset-map" class="map-button" type="button" title="查看乌鲁木齐市区" aria-label="查看乌鲁木齐市区">⌖</button>
+        </div>
+        <div id="pick-banner" class="map-banner" hidden>
+          <span>点击地图选一个位置</span>
+          <button id="use-center" type="button">选地图中心</button>
+          <button id="cancel-pick" type="button">取消</button>
+        </div>
+        <div id="map-error" class="map-message" role="status" hidden>底图暂时加载失败。餐馆标记和抽取仍可使用。</div>
+      </section>
+      <aside class="sidebar" aria-label="餐馆抽取和列表">
+        <section class="draw" aria-labelledby="draw-title">
+          <div class="dice" aria-hidden="true">⚄</div>
+          <h2 id="draw-title">今天吃什么？</h2>
+          <p id="draw-description">从地图上的餐馆里随机抽一家。</p>
+          <div id="draw-result" class="draw-result" aria-live="polite" aria-atomic="true"></div>
+          <button id="draw" class="button button-draw" type="button" aria-describedby="draw-description">随机抽一家</button>
+        </section>
+        <section class="collection" aria-labelledby="list-title">
+          <div class="list-heading">
+            <h2 id="list-title">餐馆清单 <span id="count" class="count"></span></h2>
+            <button class="small-button" id="add-list" type="button" aria-label="添加餐馆" title="添加餐馆">＋</button>
+          </div>
+          <div id="list"></div>
+        </section>
+      </aside>
+    </div>
+    <footer>餐馆清单保存在当前浏览器。</footer>
+  </main>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="restaurant-form">
+      <div class="dialog-header">
+        <h2 id="editor-title">添加餐馆</h2>
+        <button class="small-button" id="close-editor" type="button" aria-label="关闭">×</button>
+      </div>
+      <label for="restaurant-name">餐馆名称</label>
+      <input id="restaurant-name" name="restaurant-name" required maxlength="50" autocomplete="off" placeholder="输入店名" autofocus>
+      <label for="restaurant-category">菜系或类型 <span>选填</span></label>
+      <input id="restaurant-category" name="restaurant-category" maxlength="24" placeholder="例如 新疆菜、火锅">
+      <label for="restaurant-note">备注 <span>选填</span></label>
+      <textarea id="restaurant-note" name="restaurant-note" maxlength="150" rows="2" placeholder="例如 招牌菜、门店地址"></textarea>
+      <div class="coordinates">
+        <div><label for="latitude">纬度</label><input id="latitude" name="latitude" type="number" step="any" min="-85" max="85" required></div>
+        <div><label for="longitude">经度</label><input id="longitude" name="longitude" type="number" step="any" min="-180" max="180" required></div>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="button button-outline" id="repick">地图选点</button>
+        <button type="submit" class="button button-save">保存餐馆</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="remove-dialog" aria-labelledby="remove-title">
+    <form method="dialog">
+      <h2 id="remove-title">移除餐馆？</h2>
+      <p id="remove-description"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="button button-outline" autofocus>取消</button>
+        <button value="remove" class="button button-save">移除</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
