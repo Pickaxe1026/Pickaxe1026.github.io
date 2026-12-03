@@ -1,6 +1,3 @@
-const categories = {};
-const resources = [];
-
 const search = document.querySelector('#search');
 const filters = document.querySelector('#filters');
 const list = document.querySelector('#resource-list');
@@ -106,14 +103,6 @@ function updateResults() {
   title.textContent = filterLabels[activeFilter];
   count.textContent = `${visible} 个资源`;
   empty.hidden = visible > 0;
-  if (resources.length === 0) {
-    count.hidden = true;
-    filters.hidden = true;
-    search.closest('.search').hidden = true;
-    reset.hidden = true;
-    emptyMessage.textContent = '资源列表暂未公开。';
-    return;
-  }
   if (visible === 0) {
     emptyMessage.textContent = activeFilter === 'favorites' && favorites.size === 0
       ? '点击资源旁的星标，即可收藏。'
